@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#002e62">
+<title>Attendance Notification | Liberty Charter Academy</title>
+<style>
+:root{--navy:#002e62;--red:#ba131a;--gold:#e7b85c;--line:#dee0ec;--muted:#46536a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--red);padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.brand img{width:66px;height:auto;background:white;border-radius:5px;padding:4px}.brand strong{font:bold 24px Georgia,serif;line-height:1.1}.brand small{display:block;color:var(--gold);font:12px system-ui;letter-spacing:.5px;margin-top:4px}
+button,a{font:inherit}button{cursor:pointer;border:1px solid var(--gold);background:white;color:var(--navy);border-radius:8px;padding:9px 13px}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:850px;margin:auto;padding:22px 18px 42px}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(27px,5vw,36px);margin:0 0 10px}h2{font-size:23px;margin:0 0 8px}p{margin:8px 0 14px}a{color:var(--navy)}.back{display:inline-block;font-weight:650;text-decoration:none;margin:0 0 9px}.back:hover{text-decoration:underline}
+.hero{background:var(--navy);color:white;padding:23px 25px;border-radius:14px;border-top:4px solid var(--gold);margin:8px 0 20px}.hero p{margin:0}.panel{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:20px;margin:16px 0}.notice{background:#fff7ef;border-left:4px solid var(--gold);border-radius:7px;padding:12px 15px;margin:16px 0}.action{display:inline-flex;justify-content:center;align-items:center;min-height:49px;padding:12px 16px;border-radius:8px;background:var(--red);color:white;text-decoration:none;font-weight:700;text-align:center}.action:hover{text-decoration:underline}.muted{color:var(--muted);font-size:14px}.footer{padding-top:12px;border-top:1px solid var(--line);font-size:14px}.footer a{font-weight:650}.secondary{display:inline-block;margin-top:6px;font-weight:650}
+[hidden]{display:none!important}@media(max-width:480px){header{padding:14px}.brand img{width:50px}.brand strong{font-size:19px}.brand small{font-size:10px}main{padding:16px 13px}.hero{padding:18px}.panel{padding:16px}.action{width:100%}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><img src="./crest.png" alt=""><div><strong>Liberty Charter Academy</strong><small data-en="MY LIBERTY · FAMILY SERVICES" data-es="MY LIBERTY · SERVICIOS FAMILIARES">MY LIBERTY · FAMILY SERVICES</small></div></a><button type="button" id="langButton">Español</button></header>
+<main>
+<a class="back" href="./index.html" data-en="← Return to My Liberty" data-es="← Volver a My Liberty">← Return to My Liberty</a>
+<section class="hero"><h1 data-en="Attendance Notification" data-es="Notificación de asistencia">Attendance Notification</h1><p data-en="Notify the Academy of your student's absence or tardiness." data-es="Notifique a la Academia de la ausencia o tardanza de su estudiante.">Notify the Academy of your student's absence or tardiness.</p></section>
+<section class="panel">
+<h2 data-en="Report an absence or tardy" data-es="Notificar una ausencia o tardanza">Report an absence or tardy</h2>
+<p id="formIntro">Complete the attendance notification form. Include the dates and any relevant supporting documentation.</p>
+<!-- Safe no-JavaScript and pre-cutover fallback. Do not remove the original form. -->
+<a id="mainAction" class="action" href="https://docs.google.com/forms/d/e/1FAIpQLSfytIwk9kTsjfmwBgfv7HJrMHMr54-wA1MJXy58MHNiJ9Hm8A/viewform">Open attendance form</a>
+<div id="alternate" hidden><p class="muted" id="alternateText"></p><a id="fallbackAction" class="secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSfytIwk9kTsjfmwBgfv7HJrMHMr54-wA1MJXy58MHNiJ9Hm8A/viewform" data-en="Use the alternate attendance form" data-es="Usar el formulario alternativo de asistencia">Use the alternate attendance form</a></div>
+</section>
+<div class="notice"><strong data-en="Please note" data-es="Tenga en cuenta">Please note</strong><p data-en="Submitting a notification does not automatically classify an absence as excused. The Attendance Office will review it. Please submit only one notification for the same student and dates." data-es="Enviar una notificación no clasifica automáticamente una ausencia como justificada. La oficina de asistencia la revisará. Envíe una sola notificación por estudiante y fechas.">Submitting a notification does not automatically classify an absence as excused. The Attendance Office will review it. Please submit only one notification for the same student and dates.</p></div>
+<p class="footer"><span data-en="Need assistance? Contact the Academy:" data-es="¿Necesita ayuda? Comuníquese con la Academia:">Need assistance? Contact the Academy:</span> <a href="tel:+13367478781">336-747-8781</a></p>
+<noscript><p>JavaScript is disabled. The attendance form link above remains available.</p></noscript>
+</main>
+<script>
+// v8.8.5 — family attendance routing. No student information is collected on this public page.
+// Keep false until the authorized staff and production gates are verified.
+// Populate ONLY with the Family Attendance Notification /exec URL, never the staff dashboard.
+const ATTENDANCE_LIVE = false;
+const ATTENDANCE_ENDPOINT = '';
+const LEGACY_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfytIwk9kTsjfmwBgfv7HJrMHMr54-wA1MJXy58MHNiJ9Hm8A/viewform';
+function endpoint_(value){
+  try{
+    const u=new URL(value);
+    if(u.protocol!=='https:'||u.hostname!=='script.google.com'||u.username||u.password||u.port||u.search||u.hash)return null;
+    if(!/^\/(?:a\/macros\/libertycharteracademy\.com\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec\/?$/.test(u.pathname))return null;
+    return u;
+  }catch(e){return null;}
+}
+function route_(enabled,value,lang){
+  const url=enabled?endpoint_(value):null;
+  const fallback=new URL(LEGACY_FORM);fallback.searchParams.set('hl',lang);
+  if(url){url.searchParams.set('lang',lang);return {live:true,main:url.href,fallback:fallback.href};}
+  return {live:false,main:fallback.href,fallback:fallback.href};
+}
+function initialLang_(){
+  const param=new URLSearchParams(location.search).get('lang');
+  if(param==='es'||param==='en')return param;
+  try{return localStorage.getItem('lca-lang')==='es'?'es':'en';}catch(e){return 'en';}
+}
+let lang=initialLang_();
+const $=id=>document.getElementById(id),tr=(en,es)=>lang==='es'?es:en;
+function render_(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
+  $('langButton').textContent=tr('Español','English');
+  const route=route_(ATTENDANCE_LIVE,ATTENDANCE_ENDPOINT,lang);
+  $('mainAction').href=route.main;$('fallbackAction').href=route.fallback;
+  $('alternate').hidden=!route.live;
+  $('mainAction').textContent=route.live?tr('Complete attendance notification','Completar notificación de asistencia'):tr('Open attendance form','Abrir formulario de asistencia');
+  $('formIntro').textContent=route.live?tr('Complete the form and attach supporting documentation if needed. No Google account or email verification is required.','Complete el formulario y adjunte documentación si es necesario. No necesita una cuenta de Google ni verificación por correo electrónico.'):tr('Complete the attendance notification form. Include the dates and any relevant supporting documentation.','Complete el formulario de asistencia. Incluya las fechas y la documentación pertinente.');
+  $('alternateText').textContent=tr('If the attendance notification system is unavailable, use this alternate form. Do not resubmit if you already received a confirmation reference.','Si el sistema de notificación no está disponible, use este formulario alternativo. No envíe de nuevo si ya recibió una referencia de confirmación.');
+}
+$('langButton').addEventListener('click',()=>{lang=lang==='es'?'en':'es';try{localStorage.setItem('lca-lang',lang)}catch(e){}render_()});
+render_();
+</script>
+</body>
+</html>
