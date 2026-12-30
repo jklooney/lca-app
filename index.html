@@ -41,7 +41,7 @@ const familyLinks={
  parentsRights:'https://docs.google.com/document/d/15Dk9G1TWwGecGJay8IJzOpNVp0RrF_jKWma45XA/edit?usp=sharing',
  calendar:base+'/apps/events/',meetingNotes:base+'/apps/pages/index.jsp?pREC_ID=1196868&type=d&uREC_ID=624552'
 };
-const absenceAction=()=>`<a class="absence-action" href="${familyLinks.absence}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✓</span>${t('Report an absence or tardy','Notificar una ausencia o tardanza')}</a>`;
+const absenceAction=()=>`<a class="absence-action" href="./attendance.html?lang=${lang==='es'?'es':'en'}"><span aria-hidden="true">✓</span>${t('Report an absence or tardy','Notificar una ausencia o tardanza')}</a>`;
 const latePickupReminder=()=>`<aside class="notice late-pickup"><strong>${t('Late pickup reminder','Aviso de recogida tardía')}</strong><p>${t('Families who pick up their children after 3:30 p.m. will be charged the After-School Care drop-in rate.','A las familias que recojan a sus hijos después de las 3:30 p. m. se les cobrará la tarifa de asistencia ocasional del programa de cuidado después de clases.')}</p></aside>`;
 const heading=(a,b)=>`<h2>${t(a,b)}</h2>`;
 const localTile=(a,b,p,i='↗')=>`<button class="tile" onclick="go('${p}')"><span aria-hidden="true">${i}</span>${t(a,b)}</button>`;
