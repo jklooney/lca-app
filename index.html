@@ -2,8 +2,6 @@
 const base='https://www.libertycharteracademy.com', school=n=>base+'/apps/pages/index.jsp?type=d&uREC_ID='+n;const letter='https://sites.google.com/libertycharteracademy.com/thelibertyletter20-development/home';
 // Confirmed deployment destinations — leave blank until the working URL is supplied.
 const facultyURL='https://script.google.com/a/macros/libertycharteracademy.com/s/AKfycbwmklL1GZWAoYPRoyyM1C_-OMqm5A-qj2OJyWUoZertnY7OECXAIgVjNVdSOA0VdyZPWQ/exec';
-const volunteerURL='https://script.google.com/macros/s/AKfycbx-vnRht81wuC0-3bFyebS0LGtG40JbsSkhzbVAbtkajhqVdMhCX7M7QwguFtiy352K/exec';
-const paymentURL='';
 let lang=localStorage.getItem('lca-lang')||'en',page='home';const t=(a,b)=>lang==='es'?b:a;const link=(a,b,u,i='↗')=>`<a class="tile" href="${u}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${i}</span>${t(a,b)}</a>`;const group=(...x)=>`<div class="grid">${x.join('')}</div>`;const title=(a,b)=>`<h1>${t(a,b)}</h1>`;const letterBase=letter.replace(/home$/,'');
 // Switch to true only after the new classroom pages are approved for public use.
 
@@ -18,90 +16,88 @@ function editGrades(){editingGrades=!editingGrades;render();document.getElementB
 function myLiberty(){const chosen=gradeOptions.filter(g=>selectedGrades.includes(g[0]));return `<section class="letter-panel my-liberty"><h2>${t('My Classrooms','Mis clases')}</h2><p>${t('Your family’s classroom updates, homework and faculty contacts.','Novedades, tareas y contactos docentes de tu familia.')}</p>${chosen.length?`<div class="grade-grid">${chosen.map(g=>gradeButton(g[1],g[2],g[3])).join('')}</div>`:`<p>${t('Choose your grades to get started.','Elige tus grados para comenzar.')}</p>`}<button id="edit-grades" aria-expanded="${editingGrades}" onclick="editGrades()">${editingGrades?t('Done','Listo'):t(chosen.length?'Edit my grades':'Choose my grades',chosen.length?'Editar mis grados':'Elegir mis grados')}</button>${editingGrades?`<div class="grade-grid grade-picker" role="group" aria-label="${t('Choose grades','Elegir grados')}">${gradeOptions.map(g=>`<button id="pick-${g[0]}" aria-pressed="${selectedGrades.includes(g[0])}" onclick="toggleGrade('${g[0]}')">${selectedGrades.includes(g[0])?'✓ ':''}${t(g[1],g[2])}</button>`).join('')}</div>`:''}<p><small>${gradeStorageOK?t('Preferences are saved on this device only.','Las preferencias se guardan solo en este dispositivo.'):t('Preferences could not be saved on this device.','No se pudieron guardar las preferencias en este dispositivo.')}</small></p></section>`;}
 
 const newsletter=()=>`<section class="letter-panel"><h2>${t('This Week at Liberty','Esta semana en Liberty')}</h2><p>${t('Read the weekly school publication.','Lee el boletín semanal de la escuela.')}</p><a class="grade-button schoolwide" href="${letter}" target="_blank" rel="noopener noreferrer">${t('Read the Weekly Edition','Leer la edición semanal')} →</a></section>${myLiberty()}<section class="letter-panel"><details><summary>${t('View all classrooms','Ver todas las clases')}</summary><h3>${t('Lower School','Primaria')}</h3><div class="grade-grid">${[['Kindergarten','Kínder','kindergarten'],['1st Grade','1.º grado','1st-grade'],['2nd Grade','2.º grado','2nd-grade'],['3rd Grade','3.º grado','3rd-grade'],['4th Grade','4.º grado','4th-grade'],['5th Grade','5.º grado','5th-grade']].map(([a,b,p])=>gradeButton(a,b,'lower-school/'+p)).join('')}</div><h3>${t('Middle School','Secundaria')}</h3><div class="grade-grid middle">${[6,7,8].map(n=>gradeButton(n+'th Grade',n+'.º grado','middle-school/'+n+'th-grade')).join('')}</div><h3>${t('High School','Preparatoria')}</h3><div class="high">${gradeButton('High School · Grades 9–10','Preparatoria · Grados 9–10','high-school_1')}</div></details></section><section class="letter-panel"><h2>${t('Student Support','Apoyo estudiantil')}</h2><p>${t('Handbooks, contact information, and services for families.','Manuales, información de contacto y servicios para familias.')}</p><a class="grade-button schoolwide" href="https://jklooney.github.io/lca-app/ec.html" target="_blank" rel="noopener noreferrer">${t('Exceptional Children (EC) & Section 504','Educación especial (EC) y Sección 504')} →</a></section>`;
-const familyLinks={
- campusParent:'https://41p.ncsis.gov/campus/portal/parents/psu41pliberty.jsp',
- absence:'https://docs.google.com/forms/d/e/1FAIpQLSfytIwk9kTsjfmwBgfv7HJrMHMr54-wA1MJXy58MHNiJ9Hm8A/viewform',
- foodEase:'https://app.foodease.cafe/?nav_id=357&page_id=15',
- payments:paymentURL,hours:school(638903),transport:school(638901),
- uniforms:school(638904),
- meals:school(638905),athletics:school(607297),tutoring:school(646249),
- curriculum:school(589410),contact:base+'/apps/contact/',
- afterSchool:base+'/apps/pages/index.jsp?pREC_ID=1165675&termREC_ID=&type=d&uREC_ID=607297',
- afterSchoolHandbook:'https://docs.google.com/document/d/1VTkW9-tLW_QKI__ZFCFStzgo60EujVmh/edit?usp=drivesdk',
- afterSchoolRegistration:'./LCA_After_School_Registration_Fillable.pdf',
- afterSchoolOffice:'mailto:jhipply@libertycharteracademy.com?subject=After-School%20Care%20Registration',
- afterSchoolCaregiver:'mailto:rhipply@libertycharteracademy.com',
- handbook:'https://docs.google.com/document/d/1vNGWwGCiEpM_wvmNjnAYN569buUo6ZAzatf6D4wJJw8/edit?usp=drivesdk',
- supplies:base+'/apps/news/show_news.jsp?REC_ID=1016384&id=0',
- ptoBylaws:'https://drive.google.com/file/d/103pIHGfs3AXXokQn8tBkfyxYOb69k0tl/view?usp=drivesdk',
- ptoConduct:'https://drive.google.com/file/d/1746sBbd1ip4rVQM-WCZerWT0FywIewPW/view?usp=drivesdk',
- ptoMembership:'https://drive.google.com/file/d/1_W05S2z3Prd1Ih00cAXXjqsfCw2uZ9Iw/view?usp=drivesdk',
- academicCalendar:'https://drive.google.com/file/d/1OHq3B6Qtkc1zPOKkrrxkByEK0bElA46Q/view?usp=sharing',
- dailySchedule:'https://docs.google.com/spreadsheets/d/12fmbGUHjDPSLF8AqAAm_Ht6ONYYcqrFrRjGXxQ2l_cg/edit?usp=sharing',
- testingCalendar:'https://docs.google.com/document/d/1kkmqV8CdqkEDbdTIhElVBnoHPe9IT3K2TrUT7dM0Tg4/edit?usp=sharing',
- deviceAgreement:'https://drive.google.com/file/d/1Ph3UinDvaJ_VxB8M7-dtjSf6TU2UAJnR/view?usp=sharing',
- medicationForm:'https://docs.google.com/document/d/1z2k-wh0IZxExOb677nHsMJoU3V2c0p27FGePjO0SJGI/edit?usp=sharing',
- parentsRights:'https://docs.google.com/document/d/15Dk9G1TWwGecGJay8IJzOpNVp0RrF_jKWma45XA/edit?usp=sharing',
- calendar:base+'/apps/events/',meetingNotes:base+'/apps/pages/index.jsp?pREC_ID=1196868&type=d&uREC_ID=624552'
-};
+// Family links are loaded exclusively from the published Resources worksheet.
+let resourceState='loading', liveResources=[], resourcePending=false;
+const resourcePlaces=['Resources','Quick Access','Calendar','Volunteer','After-school registration','After-school care'];
+function safeResourceUrl(value){
+ try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u.href:'';}catch(e){return '';}
+}
+function validResource(r){
+ return r&&typeof r.id==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(r.id)&&
+ ['labelEN','labelES','category','categoryES'].every(k=>typeof r[k]==='string'&&r[k].trim().length>0&&r[k].length<=160)&&
+ Number.isInteger(r.order)&&r.order>=0&&r.order<=999999&&Array.isArray(r.placements)&&r.placements.length>0&&
+ new Set(r.placements).size===r.placements.length&&r.placements.every(p=>resourcePlaces.includes(p))&&safeResourceUrl(r.url);
+}
+function resourceTile(r){return link(escapeText(r.labelEN),escapeText(r.labelES),escapeText(safeResourceUrl(r.url)));}
+function resourceList(placement){return liveResources.filter(r=>r.placements.includes(placement));}
+function resourceTiles(placement){return resourceList(placement).map(resourceTile);}
+function resourceNotice(){
+ if(resourceState==='ready')return '';
+ return resourceState==='loading'?'<p role="status">'+t('Loading family resources…','Cargando recursos familiares…')+'</p>':
+ '<p class="notice" role="status">'+t('Family links are temporarily unavailable.','Los enlaces familiares no están disponibles temporalmente.')+' <button onclick="refreshResources()">'+t('Retry','Reintentar')+'</button></p>';
+}
+async function refreshResources(){
+ if(resourcePending)return;
+ resourcePending=true;
+ try{
+  const response=await fetch(contentAPI+'?action=familyresources',{credentials:'omit',cache:'no-store'});
+  if(!response.ok)throw Error('HTTP');
+  const data=await response.json();
+  if(data.success!==true||data.schema!=='lca-family-resources-v1'||!Array.isArray(data.resources))throw Error('Invalid resource feed');
+  const ids=new Map();for(const r of data.resources){if(validResource(r))ids.set(r.id,(ids.get(r.id)||0)+1);}
+  liveResources=data.resources.filter(r=>validResource(r)&&ids.get(r.id)===1).sort((a,b)=>a.order-b.order||a.id.localeCompare(b.id));
+  resourceState='ready';
+ }catch(e){resourceState='error';liveResources=[];console.warn('LCA family resources unavailable',e);}
+ finally{resourcePending=false;if(['home','more','calendar','afterSchool'].includes(page))render();}
+}
 const absenceAction=()=>`<a class="absence-action" href="./attendance.html?lang=${lang==='es'?'es':'en'}"><span aria-hidden="true">✓</span>${t('Report an absence or tardy','Notificar una ausencia o tardanza')}</a>`;
 const latePickupReminder=()=>`<aside class="notice late-pickup"><strong>${t('Late pickup reminder','Aviso de recogida tardía')}</strong><p>${t('Families who pick up their children after 3:30 p.m. will be charged the After-School Care drop-in rate.','A las familias que recojan a sus hijos después de las 3:30 p. m. se les cobrará la tarifa de asistencia ocasional del programa de cuidado después de clases.')}</p></aside>`;
 const heading=(a,b)=>`<h2>${t(a,b)}</h2>`;
 const localTile=(a,b,p,i='↗')=>`<button class="tile" onclick="go('${p}')"><span aria-hidden="true">${i}</span>${t(a,b)}</button>`;
-const quickAccess=()=>heading('Quick access','Acceso rápido')+group(
- link('Campus Parent','Portal de padres de Campus',familyLinks.campusParent,'▤'),
- link('Order lunch','Pedir almuerzo',familyLinks.foodEase,'☷'),
- ...(paymentURL?[link('Make a payment','Realizar un pago',paymentURL,'$')]:[]));
+const quickAccess=()=>{const tiles=resourceTiles('Quick Access');return heading('Quick access','Acceso rápido')+resourceNotice()+(tiles.length?group(...tiles):'');};
 function afterSchoolPage(){return title('After-school care','Cuidado después de clases')+latePickupReminder()+
  `<section class="letter-panel"><h2>${t('Liberty Charter Academy After-School Program','Programa de cuidado después de clases de Liberty Charter Academy')}</h2><p>${t('On-site care offers supervised homework, reading, recreation and enrichment after dismissal.','El programa en la escuela ofrece supervisión de tareas, lectura, recreación y actividades de enriquecimiento después de la salida.')}</p><p><strong>${t('Regular school days: 3:00–6:00 PM','Días escolares regulares: 3:00–6:00 p. m.')}</strong></p><p>${t('See the handbook for early-release days, closures, fees, and pick-up procedures.','Consulta el manual para los días de salida temprana, los cierres, las tarifas y los procedimientos de recogida.')}</p></section>`+
- heading('Registration & payments','Inscripción y pagos')+
+ heading('Registration & payments','Inscripción y pagos')+resourceNotice()+
  `<section class="letter-panel"><h3>${t('Jennifer Hipply · Registration and payments','Jennifer Hipply · Inscripción y pagos')}</h3><p>${t('Download the fillable registration PDF, complete it, save a copy, and attach that copy to an email to Ms. Hipply. Submit payments to Ms. Hipply as well.','Descarga el formulario PDF rellenable, complétalo, guarda una copia y adjúntala a un correo electrónico a la Sra. Hipply. Los pagos también se entregan a la Sra. Hipply.')}</p><p>jhipply@libertycharteracademy.com</p></section>`+group(
- link('Download fillable registration PDF','Descargar formulario PDF rellenable',familyLinks.afterSchoolRegistration),
- link('Email completed registration','Enviar inscripción por correo',familyLinks.afterSchoolOffice))+
+ ...resourceTiles('After-school registration'),
+ link('Email completed registration','Enviar inscripción por correo','mailto:jhipply@libertycharteracademy.com?subject=After-School%20Care%20Registration'))+
  heading('Caregiver','Cuidadora')+
  `<section class="letter-panel"><h3>Rachel Hipply</h3><p>${t('Contact Ms. Rachel Hipply for day-to-day care and pick-up questions.','Comunícate con la Sra. Rachel Hipply para preguntas sobre el cuidado diario y la recogida.')}</p><p>rhipply@libertycharteracademy.com</p></section>`+group(
- link('Email the caregiver','Enviar correo a la cuidadora',familyLinks.afterSchoolCaregiver))+
+ link('Email the caregiver','Enviar correo a la cuidadora','mailto:rhipply@libertycharteracademy.com'))+
  heading('Program resources','Recursos del programa')+group(
- link('Program handbook','Manual del programa',familyLinks.afterSchoolHandbook),
- link('After-school care information','Información del cuidado después de clases',familyLinks.afterSchool),
+ ...resourceTiles('After-school care'),
  link('Call the front office','Llamar a la oficina','tel:+13367478781'))+
  `<button onclick="go('more')">${t('Back to family resources','Volver a recursos familiares')}</button>`;}
-function familyResources(){return title('Family resources','Recursos familiares')+absenceAction()+
- heading('Daily essentials','Información diaria')+group(
- link('Attendance and school hours','Asistencia y horario escolar',familyLinks.hours),
- link('Transportation & carline','Transporte y recogida',familyLinks.transport),
- link('Uniform Requirements & Ordering','Requisitos y compra de uniformes',familyLinks.uniforms),
- link('Order lunch · FoodEase','Pedir almuerzo · FoodEase',familyLinks.foodEase),
- link('Meal information','Información de comidas',familyLinks.meals),
- ...(paymentURL?[link('Parent payment portal','Portal de pagos para padres',paymentURL)]:[]),
- localTile('After-school care','Cuidado después de clases','afterSchool'),
- link('School supply lists','Listas de útiles escolares',familyLinks.supplies))+
- heading('Academics and portals','Académicos y portales')+group(
- link('Campus Parent','Portal de padres de Campus',familyLinks.campusParent),
- link('Curriculum','Plan de estudios',familyLinks.curriculum),
- link('Tutoring','Tutorías',familyLinks.tutoring),
- link('Daily schedule','Horario diario',familyLinks.dailySchedule),
- link('Testing calendar','Calendario de evaluaciones',familyLinks.testingCalendar))+
- heading('School life','Vida escolar')+group(
- link('Athletics','Deportes',familyLinks.athletics),
- localTile('School virtues','Virtudes escolares','virtues'),
- link('School Improvement Team notes','Actas del equipo de mejora escolar',familyLinks.meetingNotes))+
- heading('Volunteer at Liberty','Voluntariado en Liberty')+(volunteerURL?group(link('Volunteer registration','Inscripción de voluntarios',volunteerURL),link('Registration assistance','Ayuda con la inscripción',familyLinks.contact)):`<p>${t('Online registration is temporarily unavailable. Contact the school to register.','La inscripción en línea no está disponible temporalmente. Comunícate con la escuela para inscribirte.')}</p>`+group(link('Contact the school','Contactar a la escuela',familyLinks.contact)))+
- heading('Parent Teacher Organization (PTO)','Organización de Padres y Docentes (PTO)')+group(
- localTile('PTO meetings · school calendar','Reuniones de PTO · calendario escolar','calendar'),
- link('PTO membership form','Formulario de membresía del PTO',familyLinks.ptoMembership),
- link('PTO bylaws','Estatutos del PTO',familyLinks.ptoBylaws),
- link('PTO code of conduct','Código de conducta del PTO',familyLinks.ptoConduct))+
- heading('Handbooks, Policies, and Forms','Manuales, políticas y formularios')+group(
- link('Family & Student Handbook','Manual para familias y estudiantes',familyLinks.handbook),
- link('Personal device agreement','Acuerdo de dispositivos personales',familyLinks.deviceAgreement),
- link('Medication authorization form','Formulario de autorización de medicamentos',familyLinks.medicationForm),
- link("Parents' Bill of Rights","Declaración de derechos de los padres",familyLinks.parentsRights))+
- heading('Contact and information','Contacto e información')+group(
- link('School website','Sitio web escolar',base),
- link('Contact the school','Contactar a la escuela',familyLinks.contact),
- link('Call the front office','Llamar a la oficina','tel:+13367478781'))+
- `<h2>${t('Our houses','Nuestras casas')}</h2><div class="grid">${[['Fortitude','Fortaleza','#941e2b'],['Justice','Justicia','#eeeeee'],['Wisdom','Sabiduría','#183e79'],['Temperance','Templanza','#171717']].map(([a,b,c],i)=>`<div class="tile" style="background:${c};color:${i===1?'#002e62':'white'}">${t(a,b)}</div>`).join('')}</div><h2>${t('Faculty','Personal docente')}</h2><button onclick="go('faculty')">${t('Faculty Commons','Faculty Commons')}</button>`;}
+const familyCategories=[
+ ['Daily essentials','Información diaria'],
+ ['Academics and portals','Académicos y portales'],
+ ['School life','Vida escolar'],
+ ['Volunteer at Liberty','Voluntariado en Liberty'],
+ ['Parent Teacher Organization (PTO)','Organización de Padres y Docentes (PTO)'],
+ ['Handbooks, Policies, and Forms','Manuales, políticas y formularios'],
+ ['Contact and information','Contacto e información']
+];
+function familyResources(){
+ const records=resourceList('Resources'), used=new Set();
+ let out=title('Family resources','Recursos familiares')+absenceAction()+resourceNotice();
+ const internal={
+  'Daily essentials':[localTile('After-school care','Cuidado después de clases','afterSchool')],
+  'School life':[localTile('School virtues','Virtudes escolares','virtues')],
+  'Volunteer at Liberty':resourceTiles('Volunteer'),
+  'Parent Teacher Organization (PTO)':[localTile('PTO meetings · school calendar','Reuniones de PTO · calendario escolar','calendar')],
+  'Contact and information':[link('Call the front office','Llamar a la oficina','tel:+13367478781')]
+ };
+ for(const [en,es] of familyCategories){
+  const matching=records.filter(r=>r.category===en), tiles=[...matching.map(resourceTile),...(internal[en]||[])];
+  matching.forEach(r=>used.add(r.id));
+  if(tiles.length)out+=heading(escapeText(en),escapeText(matching[0]?.categoryES||es))+group(...tiles);
+ }
+ const extra=new Map();
+ for(const r of records)if(!used.has(r.id)){if(!extra.has(r.category))extra.set(r.category,[]);extra.get(r.category).push(r);}
+ for(const [category,items] of extra)out+=heading(escapeText(category),escapeText(items[0].categoryES))+group(...items.map(resourceTile));
+ return out+`<h2>${t('Our houses','Nuestras casas')}</h2><div class="grid">${[['Fortitude','Fortaleza','#941e2b'],['Justice','Justicia','#eeeeee'],['Wisdom','Sabiduría','#183e79'],['Temperance','Templanza','#171717']].map(([a,b,c],i)=>`<div class="tile" style="background:${c};color:${i===1?'#002e62':'white'}">${t(a,b)}</div>`).join('')}</div><h2>${t('Faculty','Personal docente')}</h2><button onclick="go('faculty')">${t('Faculty Commons','Faculty Commons')}</button>`;
+}
+function calendarResourcePanel(){const tiles=resourceTiles('Calendar');return heading('Calendar resources','Recursos del calendario')+resourceNotice()+(tiles.length?group(...tiles):'');}
 const calendarID='c_7fde8ef661b5ae3c490175e880324df64f668cd9b7deb09cc467a543680ef293@group.calendar.google.com';const calendarAdd='https://calendar.google.com/calendar/u/0?cid='+encodeURIComponent(btoa(calendarID).replace(/=+$/,''));
 const calendarPanel=(full=false)=>`<section class="letter-panel"><h2>${t(full?'School calendar':'Coming Up at Liberty',full?'Calendario escolar':'Próximamente en Liberty')}</h2><p>${t('Live events from Liberty Events.','Eventos en vivo del calendario de Liberty.')}</p><iframe title="${t('Liberty Events calendar','Calendario de eventos de Liberty')}" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(calendarID)}&amp;ctz=America%2FNew_York&amp;mode=AGENDA&amp;hl=${lang}&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0" style="width:100%;height:${full?650:340}px;border:1px solid #dee0ec;border-radius:8px" loading="lazy"></iframe><p><a href="${calendarAdd}" target="_blank" rel="noopener noreferrer">${t('Open or add Google Calendar','Abrir o añadir Google Calendar')}</a></p></section>`;
 const contentAPI='https://script.google.com/macros/s/AKfycbwDJOkcuGmKqfdZG01080y5-Qip7iEFO7Xvty224VS9L0sKAN0S6AiVRtw8VximAIvQ-g/exec';
@@ -128,5 +124,6 @@ function lcaInstallPanel(){if(lcaIsInstalled())return '';return `<section id="lc
 function lcaRefreshInstall(focus=false){const panel=document.getElementById('lca-install');if(panel){panel.outerHTML=lcaInstallPanel();if(focus)document.getElementById('lca-install-button')?.focus();}else if(!lcaIsInstalled()&&(page==='home'||page==='settings')){const main=document.getElementById('main');main?.insertAdjacentHTML('beforeend',lcaInstallPanel());}}
 async function lcaRequestInstall(){if(lcaInstallBusy||lcaIsInstalled())return;const prompt=lcaInstallPrompt;if(!prompt){lcaInstallOpen=!lcaInstallOpen;lcaRefreshInstall(true);return;}lcaInstallPrompt=null;lcaInstallBusy=true;lcaRefreshInstall();try{await prompt.prompt();const choice=await prompt.userChoice;if(choice?.outcome==='accepted'){lcaInstallOpen=false;lcaInstallDone=true;}else{lcaInstallOpen=true;}}catch(e){lcaInstallOpen=true;}finally{lcaInstallBusy=false;lcaRefreshInstall(true);}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();lcaInstallPrompt=e;lcaRefreshInstall();});window.addEventListener('appinstalled',()=>{lcaInstallDone=true;lcaInstallPrompt=null;lcaInstallOpen=false;lcaRefreshInstall();});if(lcaDisplayMode.addEventListener)lcaDisplayMode.addEventListener('change',()=>lcaRefreshInstall());else if(lcaDisplayMode.addListener)lcaDisplayMode.addListener(()=>lcaRefreshInstall());
-function render(){document.documentElement.lang=lang;document.getElementById('language').textContent=t('Español','English');let html='';if(page==='home')html=title('Welcome to Liberty','Bienvenidos a Liberty')+absenceAction()+latePickupReminder()+virtuePanel()+announcementPanel()+lcaInstallPanel()+`<section class="letter-panel"><h2>${t('The Liberty Letter','El boletín de Liberty')}</h2><p>${t('Weekly school news and your family’s classrooms.','Noticias semanales y las clases de tu familia.')}</p><button onclick="go('news')">${t('Read the Liberty Letter','Leer el boletín de Liberty')}</button></section>`+quickAccess()+calendarPanel();if(page==='virtues')html=virtuesPage();if(page==='calendar')html=title('School calendar','Calendario escolar')+calendarPanel(true)+heading('Academic calendar','Calendario académico')+group(link('Academic calendar (PDF)','Calendario académico (PDF)',familyLinks.academicCalendar))+group(link('Upcoming events','Próximos eventos',base+'/apps/events/'),link('School hours','Horario escolar',school(638903)));if(page==='news')html=title('The Liberty Letter','El boletín de Liberty')+publicationDate()+absenceAction()+newsletter();if(page==='more')html=familyResources();if(page==='afterSchool')html=afterSchoolPage();if(page==='settings')html=title('Settings','Ajustes')+myLiberty()+lcaInstallPanel()+`<section class="letter-panel"><h2>${t('Language','Idioma')}</h2><button onclick="document.getElementById('language').click()">${t('Español','English')}</button></section>`;if(page==='faculty')html=title('Faculty Commons','Faculty Commons')+`<div class="notice">${t('Restricted to authorized school Google accounts.','Restringido a cuentas escolares de Google autorizadas.')}</div>`+(facultyURL?group(link('Open Faculty Commons','Abrir Faculty Commons',facultyURL)):`<p>${t('The secure portal link is awaiting configuration. Contact administration for access.','El enlace al portal seguro está pendiente de configuración. Comunícate con administración para obtener acceso.')}</p>`);document.getElementById('main').innerHTML=html;document.getElementById('nav').innerHTML=[['home','Home','Inicio'],['calendar','Calendar','Calendario'],['news','Liberty Letter','Boletín'],['more','Resources','Recursos'],['settings','Settings','Ajustes']].map(([p,a,b])=>`<button aria-current="${page===p||(page==='afterSchool'&&p==='more')}" onclick="go('${p}')">${t(a,b)}</button>`).join('')};function go(p){page=p;render();window.scrollTo(0,0)}document.getElementById('language').onclick=()=>{lang=lang==='en'?'es':'en';localStorage.setItem('lca-lang',lang);render()};render();refreshContent();refreshPublication();document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshContent();refreshPublication()}});setInterval(()=>{if(!document.hidden){refreshContent();refreshPublication()}},300000);if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+function render(){document.documentElement.lang=lang;document.getElementById('language').textContent=t('Español','English');let html='';if(page==='home')html=title('Welcome to Liberty','Bienvenidos a Liberty')+absenceAction()+latePickupReminder()+virtuePanel()+announcementPanel()+lcaInstallPanel()+`<section class="letter-panel"><h2>${t('The Liberty Letter','El boletín de Liberty')}</h2><p>${t('Weekly school news and your family’s classrooms.','Noticias semanales y las clases de tu familia.')}</p><button onclick="go('news')">${t('Read the Liberty Letter','Leer el boletín de Liberty')}</button></section>`+quickAccess()+calendarPanel();if(page==='virtues')html=virtuesPage();if(page==='calendar')html=title('School calendar','Calendario escolar')+calendarPanel(true)+calendarResourcePanel();if(page==='news')html=title('The Liberty Letter','El boletín de Liberty')+publicationDate()+absenceAction()+newsletter();if(page==='more')html=familyResources();if(page==='afterSchool')html=afterSchoolPage();if(page==='settings')html=title('Settings','Ajustes')+myLiberty()+lcaInstallPanel()+`<section class="letter-panel"><h2>${t('Language','Idioma')}</h2><button onclick="document.getElementById('language').click()">${t('Español','English')}</button></section>`;if(page==='faculty')html=title('Faculty Commons','Faculty Commons')+`<div class="notice">${t('Restricted to authorized school Google accounts.','Restringido a cuentas escolares de Google autorizadas.')}</div>`+(facultyURL?group(link('Open Faculty Commons','Abrir Faculty Commons',facultyURL)):`<p>${t('The secure portal link is awaiting configuration. Contact administration for access.','El enlace al portal seguro está pendiente de configuración. Comunícate con administración para obtener acceso.')}</p>`);document.getElementById('main').innerHTML=html;document.getElementById('nav').innerHTML=[['home','Home','Inicio'],['calendar','Calendar','Calendario'],['news','Liberty Letter','Boletín'],['more','Resources','Recursos'],['settings','Settings','Ajustes']].map(([p,a,b])=>`<button aria-current="${page===p||(page==='afterSchool'&&p==='more')}" onclick="go('${p}')">${t(a,b)}</button>`).join('')};function go(p){page=p;render();window.scrollTo(0,0);if(['home','more','calendar','afterSchool'].includes(p))refreshResources();}document.getElementById('language').onclick=()=>{lang=lang==='en'?'es':'en';localStorage.setItem('lca-lang',lang);render()};render();refreshContent();refreshPublication();refreshResources();document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshContent();refreshPublication();refreshResources()}});setInterval(()=>{if(!document.hidden){refreshContent();refreshPublication();refreshResources()}},300000);if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></html>
+
