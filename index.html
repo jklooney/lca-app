@@ -21,9 +21,9 @@ const newsletter=()=>`<section class="letter-panel"><h2>${t('This Week at Libert
 const familyLinks={
  campusParent:'https://41p.ncsis.gov/campus/portal/parents/psu41pliberty.jsp',
  absence:'https://docs.google.com/forms/d/e/1FAIpQLSfytIwk9kTsjfmwBgfv7HJrMHMr54-wA1MJXy58MHNiJ9Hm8A/viewform',
- foodEase:'https://app.foodease.cafe/?nav_id=357&page_id=234',
+ foodEase:'https://app.foodease.cafe/?nav_id=357&page_id=15',
  payments:paymentURL,hours:school(638903),transport:school(638901),
- uniforms:school(638904),uniformVendors:base+'/apps/pages/index.jsp?pREC_ID=1165677&termREC_ID=&type=d&uREC_ID=607297',
+ uniforms:school(638904),
  meals:school(638905),athletics:school(607297),tutoring:school(646249),
  curriculum:school(589410),contact:base+'/apps/contact/',
  afterSchool:base+'/apps/pages/index.jsp?pREC_ID=1165675&termREC_ID=&type=d&uREC_ID=607297',
@@ -71,8 +71,7 @@ function familyResources(){return title('Family resources','Recursos familiares'
  heading('Daily essentials','Información diaria')+group(
  link('Attendance and school hours','Asistencia y horario escolar',familyLinks.hours),
  link('Transportation & carline','Transporte y recogida',familyLinks.transport),
- link('Uniform requirements','Requisitos de uniforme',familyLinks.uniforms),
- link('Uniform vendors','Proveedores de uniformes',familyLinks.uniformVendors),
+ link('Uniform Requirements & Ordering','Requisitos y compra de uniformes',familyLinks.uniforms),
  link('Order lunch · FoodEase','Pedir almuerzo · FoodEase',familyLinks.foodEase),
  link('Meal information','Información de comidas',familyLinks.meals),
  ...(paymentURL?[link('Parent payment portal','Portal de pagos para padres',paymentURL)]:[]),
